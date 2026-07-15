@@ -1,0 +1,44 @@
+{
+   "action": {
+      "default_icon": {
+         "128": "images/icon128.png",
+         "16": "images/icon16.png",
+         "32": "images/icon32.png",
+         "48": "images/icon48.png"
+      },
+      "default_title": "Flow Automator - Bulk AI Video Generation Toolkit for Google Flow & VEO AI"
+   },
+   "background": {
+      "service_worker": "background.js",
+      "type": "module"
+   },
+   "content_scripts": [ {
+      "js": [ "flowContentScript.js" ],
+      "matches": [ "https://labs.google/fx/tools/flow", "https://labs.google/fx/tools/flow/", "https://labs.google/fx/tools/flow/*", "https://labs.google/fx/*/tools/flow", "https://labs.google/fx/*/tools/flow/", "https://labs.google/fx/*/tools/flow/*" ],
+      "run_at": "document_idle"
+   } ],
+   "content_security_policy": {
+      "extension_pages": "script-src 'self'; object-src 'self'"
+   },
+   "description": "Automate Google Labs Flow video generation. Bulk create AI videos with custom settings, models, and aspect ratios.",
+   "host_permissions": [ "https://labs.google/*", "http://*/*", "https://*/*" ],
+   "icons": {
+      "128": "images/icon128.png",
+      "16": "images/icon16.png",
+      "32": "images/icon32.png",
+      "48": "images/icon48.png"
+   },
+   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAt98d/fFLLbGyNguyHxUc53GfWVn8p4IwTEwGkY4Im7N9E1SSPLCxjl8QQsU3DDZnW0EU7c0tHF3r9iIdWz9loR4VZpFmG3FQbrCWUaBEg+3rUprU4rm1zSHngvXeyJeg58iL7ZMFMtFUrFRQmhdeXmEAl008ALx3HNLRIuGdtTGEX11YSSr3pwHyT7f719G+bVd+sG8MJkragcgwZjh5hCZwobLR6F55Hq7WtyngmVeJt+Xb0fzyDjZwOUNAQY8QEebnVdchajBJS1x4kzY13+zUcENBz27MzOHRp5uOdvzxAZgxSi8IHnxBiCA4ksoE+1ToPua2dGQvd9eAv+AppwIDAQAB",
+   "manifest_version": 3,
+   "name": "Flow Automator - Bulk AI Video Generation Toolkit for Google Flow & VEO AI",
+   "permissions": [ "activeTab", "storage", "sidePanel", "identity", "tabs", "scripting", "downloads", "offscreen" ],
+   "side_panel": {
+      "default_path": "./src/index.html"
+   },
+   "update_url": "https://clients2.google.com/service/update2/crx",
+   "version": "2.1.4",
+   "web_accessible_resources": [ {
+      "matches": [ "https://labs.google/*" ],
+      "resources": [ "alwaysActive.js", "alwaysActiveIsolated.js" ]
+   } ]
+}
